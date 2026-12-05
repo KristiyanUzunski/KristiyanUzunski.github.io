@@ -7133,7 +7133,7 @@ void main(){
   gl_FragColor=vec4(col,1.);
 }`;
 
-let hero; try{ hero=new Crystal($('#heroTilt'),$('#heroCv'),'portrait'); document.documentElement.classList.add('c3d'); }catch(e){ hero=new PX($('#heroTilt'),$('#heroCv'),'portrait','vortex',{noPad:true,np:LITE?2400:4200}); }
+let hero; try{ hero=new Crystal($('#heroTilt'),$('#heroCv'),'portrait'); document.documentElement.classList.add('c3d'); }catch(e){ window.__c3err=String(e&&e.stack||e); hero=new PX($('#heroTilt'),$('#heroCv'),'portrait','vortex',{noPad:true,np:LITE?2400:4200}); }
 bindTilt($('#brandcard'),$('#brandcard'),$('#brandcard .holo'));
 const frames=$$('.pframe').map(f=>{ const p=new PX(f,$('canvas',f),f.dataset.ph,f.dataset.mode); f.addEventListener('click',()=>openLB(f.dataset.ph)); bindTilt(f,$('.ft',f),$('.holo',f)); return p; });
 function sizeAll(){ typeof H3!=='undefined'&&H3&&H3.size(); hero.size(); frames.forEach(p=>p.size()); }
@@ -7509,7 +7509,7 @@ class House3D{
   }
 }
 
-let H3=null; try{ H3=new House3D($('#hcard2')); document.documentElement.classList.add('h3d'); }catch(e){ H3=null; }
+let H3=null; try{ H3=new House3D($('#hcard2')); document.documentElement.classList.add('h3d'); }catch(e){ H3=null; window.__h3err=String(e&&e.stack||e); }
 function house(){ if(!H3) return houseSVG();
   gsap.set('#hStamp,#hCap',{opacity:0}); gsap.set('#hStamp',{x:200,y:108,scale:2.6,rotation:-10});
   const ph=$$('#hphase span'); let last=-1;
@@ -7666,6 +7666,7 @@ Promise.all([imgsP,document.fonts.ready]).then(()=>{
   fitName(); sizeAll(); marquee(); velocityFx(); heroScroll(); buildAll(); ScrollTrigger.refresh(); intro();
 });
 window.__ku={lenis,hero,frames};
+if(/dbg/.test(location.search)){ const d=document.createElement('pre'); d.style.cssText='position:fixed;left:0;right:0;top:60px;z-index:99999;background:#000;color:#0f0;font-size:11px;white-space:pre-wrap;padding:6px;max-height:40vh;overflow:auto'; let gl='none'; try{const c=document.createElement('canvas'); gl=(c.getContext('webgl2')?'webgl2':c.getContext('webgl')?'webgl1':'none');}catch(e){} d.textContent='GL:'+gl+'\nc3d:'+document.documentElement.classList.contains('c3d')+' '+(window.__c3err||'')+'\nh3d:'+document.documentElement.classList.contains('h3d')+' '+(window.__h3err||''); document.body.appendChild(d); }
 })();
 </script>
 </body>
